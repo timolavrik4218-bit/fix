@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechPro — Комплектуючі та Ноутбуки</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header container">
+    <a href="#" class="brand">
+      <div class="brand__logo">TP</div>
+      <h2>TechPro</h2>
+    </a>
+    <nav class="nav">
+      <a href="#home">Головна</a>
+      <a href="#products">Каталог</a>
+      <a href="#builds" onclick="alert('Розділ «Збірки» у розробці. Слідкуйте за оновленнями!')">Збірки</a>
+      <a href="#contact">Підтримка</a>
+      <button class="cta cart-btn" onclick="openCartModal()">
+        Кошик
+        <span id="cart-count" class="hidden">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero container" id="home">
+    <div class="hero__left">
+      <div class="hero-bubble">
+        <h1>Потужність для вашої перемоги 🚀</h1>
+      </div>
+      <p>Найкращі ігрові та професійні комплектуючі, ноутбуки та периферія. Створіть свій ідеальний ПК!</p>
+      <div class="hero__actions">
+        <button class="cta" onclick="window.location.href='#products'">Переглянути каталоги</button>
+        <div class="hero__pill">
+          <span>⚡️ Швидка доставка</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__product">
+      <img src="https://cdn-icons-png.flaticon.com/512/3233/3233543.png" alt="Gaming Laptop" />
+      <h3>Ігровий Ноутбук Pro-X</h3>
+      <p>RTX 4070, Core i7, 16GB RAM</p>
+    </div>
+  </section>
+
+  <section class="container" id="products">
+    <h2 style="margin-bottom:12px;">Каталог</h2>
+
+    <nav class="catalog-nav" id="category-nav">
+        <a href="#" class="active" data-filter="all" onclick="filterProducts(this, 'category')">Усі товари</a>
+        <a href="#" data-filter="Ноутбуки" onclick="filterProducts(this, 'category')">Ноутбуки</a>
+        <a href="#" data-filter="Монітори" onclick="filterProducts(this, 'category')">Монітори</a>
+        <a href="#" data-filter="Материнські плати" onclick="filterProducts(this, 'category')">Материнські плати</a>
+        <a href="#" data-filter="Процесори" onclick="filterProducts(this, 'category')">Процесори</a>
+        <a href="#" data-filter="Оперативна пам'ять" onclick="filterProducts(this, 'category')">Оперативна пам'ять</a>
+        <a href="#" data-filter="Блоки живлення" onclick="filterProducts(this, 'category')">Блоки живлення</a>
+        <a href="#" data-filter="Корпуса" onclick="filterProducts(this, 'category')">Корпуса</a>
+    </nav>
+    <div class="catalog-controls">
+        <div class="search">
+            <input type="text" id="search-input" placeholder="Пошук процесорів, відеокарт..." oninput="applyFilters()" />
+        </div>
+        
+        <div class="filter-group">
+            <select class="select" id="filter-brand" onchange="applyFilters()">
+                <option value="all">Бренд</option>
+                <option value="ASUS">ASUS</option>
+                <option value="Gigabyte">Gigabyte</option>
+                <option value="Intel">Intel</option>
+                <option value="AMD">AMD</option>
+            </select>
+            
+            <select class="select" id="filter-specs" onchange="applyFilters()">
+                <option value="all">Характеристики</option>
+                <option value="RTX 4000">RTX 4000 series</option>
+                <option value="i9/R9">i9 / Ryzen 9</option>
+                <option value="32GB">32GB RAM</option>
+            </select>
+            
+            <div class="price-range">
+                <input type="number" id="price-min" placeholder="Ціна від" min="0" oninput="applyFilters()" />
+                <span>—</span>
+                <input type="number" id="price-max" placeholder="Ціна до" min="0" oninput="applyFilters()" />
+            </div>
+
+            <select class="sort" id="sort-order" onchange="sortProducts()">
+                <option value="default">Сортувати за</option>
+                <option value="price-asc">Ціна ↑</option>
+                <option value="price-desc">Ціна ↓</option>
+                <option value="popularity">Популярність</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="products" id="product-list">
+      
+      <div class="card ribbon fade-up product-item" data-category="Відеокарти" data-brand="Gigabyte" data-price="14999" data-specs="RTX 4000" data-popularity="15">
+        <div class="ribbon-badge">-15%</div>
+        <div class="card__media">
+          <img src="https://cdn-icons-png.flaticon.com/512/3246/3246479.png" alt="Відеокарта">
+        </div>
+        <h3 class="card__title">Відеокарта RTX 4060 Ti</h3>
+        <p class="card__desc">Ідеально для 1440p геймінгу. 8GB GDDR6X.</p>
+        <div class="card__meta">
+          <span class="price">₴14999</span>
+          <span class="badge">Акція</span>
+        </div>
+        <div class="card__actions">
+          <button class="btn" onclick="addToCart({id: 1, name: 'RTX 4060 Ti', price: 14999, img: 'https://cdn-icons-png.flaticon.com/512/3246/3246479.png'})">Додати</button>
+          <button class="btn secondary" onclick="viewDetails('RTX 4060 Ti')">Деталі</button>
+        </div>
+      </div>
+
+      <div class="card fade-up product-item" data-category="Процесори" data-brand="Intel" data-price="9450" data-specs="" data-popularity="25" style="animation-delay: 0.05s;">
+        <div class="card__media">
+          <img src="https://cdn-icons-png.flaticon.com/512/1087/1087814.png" alt="Процесор">
+        </div>
+        <h3 class="card__title">Процесор Intel i5-13600K</h3>
+        <p class="card__desc">Висока продуктивність для багатозадачності та ігор.</p>
+        <div class="card__meta">
+          <span class="price">₴9450</span>
+          <span class="badge">Топ</span>
+        </div>
+        <div class="card__actions">
+          <button class="btn" onclick="addToCart({id: 2, name: 'Intel i5-13600K', price: 9450, img: 'https://cdn-icons-png.flaticon.com/512/1087/1087814.png'})">Додати</button>
+          <button class="btn secondary" onclick="viewDetails('Intel i5-13600K')">Деталі</button>
+        </div>
+      </div>
+
+      <div class="card fade-up product-item" data-category="Монітори" data-brand="ASUS" data-price="6999" data-specs="" data-popularity="8" style="animation-delay: 0.1s;">
+        <div class="card__media">
+          <img src="https://cdn-icons-png.flaticon.com/512/1070/1070685.png" alt="Монітор">
+        </div>
+        <h3 class="card__title">Монітор 27'' IPS 144Hz</h3>
+        <p class="card__desc">Надшвидка реакція та яскрава кольорова гама.</p>
+        <div class="card__meta">
+          <span class="price">₴6999</span>
+          <span class="badge">Новинка</span>
+        </div>
+        <div class="card__actions">
+          <button class="btn" onclick="addToCart({id: 3, name: 'Монітор 27', price: 6999, img: 'https://cdn-icons-png.flaticon.com/512/1070/1070685.png'})">Додати</button>
+          <button class="btn secondary" onclick="viewDetails('Монітор 27')">Деталі</button>
+        </div>
+      </div>
+
+      <div class="card fade-up product-item" data-category="Оперативна пам'ять" data-brand="Gigabyte" data-price="4500" data-specs="32GB" data-popularity="30" style="animation-delay: 0.15s;">
+        <div class="card__media">
+          <img src="https://cdn-icons-png.flaticon.com/512/2932/2932338.png" alt="RAM">
+        </div>
+        <h3 class="card__title">RAM DDR5 32GB (2x16) 6000MHz</h3>
+        <p class="card__desc">Надшвидкі модулі для максимальної продуктивності.</p>
+        <div class="card__meta">
+          <span class="price">₴4500</span>
+          <span class="badge">Хіт</span>
+        </div>
+        <div class="card__actions">
+          <button class="btn" onclick="addToCart({id: 4, name: 'RAM 32GB', price: 4500, img: 'https://cdn-icons-png.flaticon.com/512/2932/2932338.png'})">Додати</button>
+          <button class="btn secondary" onclick="viewDetails('RAM 32GB')">Деталі</button>
+        </div>
+      </div>
+
+      <div class="card fade-up product-item" data-category="Материнські плати" data-brand="ASUS" data-price="11800" data-specs="i9/R9" data-popularity="12" style="animation-delay: 0.2s;">
+        <div class="card__media">
+          <img src="https://cdn-icons-png.flaticon.com/512/2932/2932463.png" alt="Motherboard">
+        </div>
+        <h3 class="card__title">Материнська плата ASUS Z790</h3>
+        <p class="card__desc">Підтримка PCIe 5.0 та Wi-Fi 6E. Сокет LGA 1700.</p>
+        <div class="card__meta">
+          <span class="price">₴11800</span>
+          <span class="badge">Преміум</span>
+        </div>
+        <div class="card__actions">
+          <button class="btn" onclick="addToCart({id: 5, name: 'ASUS Z790', price: 11800, img: 'https://cdn-icons-png.flaticon.com/512/2932/2932463.png'})">Додати</button>
+          <button class="btn secondary" onclick="viewDetails('ASUS Z790')">Деталі</button>
+        </div>
+      </div>
+
+      <div class="card ribbon fade-up product-item" data-category="Блоки живлення" data-brand="Gigabyte" data-price="3950" data-specs="" data-popularity="5" style="animation-delay: 0.25s;">
+        <div class="ribbon-badge">-20%</div>
+        <div class="card__media">
+          <img src="https://cdn-icons-png.flaticon.com/512/1087/1087817.png" alt="PSU">
+        </div>
+        <h3 class="card__title">Блок живлення 850W Gold</h3>
+        <p class="card__desc">Модульний, висока енергоефективність.</p>
+        <div class="card__meta">
+          <span class="price">₴3950</span>
+          <span class="badge">Sale</span>
+        </div>
+        <div class="card__actions">
+          <button class="btn" onclick="addToCart({id: 6, name: 'БЖ 850W', price: 3950, img: 'https://cdn-icons-png.flaticon.com/512/1087/1087817.png'})">Додати</button>
+          <button class="btn secondary" onclick="viewDetails('БЖ 850W')">Деталі</button>
+        </div>
+      </div>
+      
+      <div class="card fade-up product-item" data-category="Корпуса" data-brand="ASUS" data-price="2500" data-specs="" data-popularity="20" style="animation-delay: 0.3s;">
+        <div class="card__media">
+          <img src="https://cdn-icons-png.flaticon.com/512/2607/2607519.png" alt="Case">
+        </div>
+        <h3 class="card__title">Корпус Mid Tower RGB</h3>
+        <p class="card__desc">Просторовий корпус з гарним охолодженням.</p>
+        <div class="card__meta">
+          <span class="price">₴2500</span>
+          <span class="badge">Новинка</span>
+        </div>
+        <div class="card__actions">
+          <button class="btn" onclick="addToCart({id: 7, name: 'Корпус Mid Tower', price: 2500, img: 'https://cdn-icons-png.flaticon.com/512/2607/2607519.png'})">Додати</button>
+          <button class="btn secondary" onclick="viewDetails('Корпус Mid Tower')">Деталі</button>
+        </div>
+      </div>
+
+      <div class="card fade-up product-item" data-category="Ноутбуки" data-brand="Intel" data-price="32000" data-specs="i9/R9" data-popularity="18" style="animation-delay: 0.35s;">
+        <div class="card__media">
+          <img src="https://cdn-icons-png.flaticon.com/512/3233/3233543.png" alt="Laptop">
+        </div>
+        <h3 class="card__title">Ноутбук Ultrabook X13</h3>
+        <p class="card__desc">Легкий та потужний для роботи та навчання.</p>
+        <div class="card__meta">
+          <span class="price">₴32000</span>
+          <span class="badge">Ультра</span>
+        </div>
+        <div class="card__actions">
+          <button class="btn" onclick="addToCart({id: 8, name: 'Ultrabook X13', price: 32000, img: 'https://cdn-icons-png.flaticon.com/512/3233/3233543.png'})">Додати</button>
+          <button class="btn secondary" onclick="viewDetails('Ultrabook X13')">Деталі</button>
+        </div>
+      </div>
+      
+      <div class="card fade-up product-item" data-category="Процесори" data-brand="AMD" data-price="13500" data-specs="i9/R9" data-popularity="22" style="animation-delay: 0.4s;">
+        <div class="card__media">
+          <img src="https://cdn-icons-png.flaticon.com/512/1087/1087814.png" alt="Процесор AMD">
+        </div>
+        <h3 class="card__title">Процесор AMD Ryzen 7 7800X3D</h3>
+        <p class="card__desc">Найкращий ігровий процесор на ринку.</p>
+        <div class="card__meta">
+          <span class="price">₴13500</span>
+          <span class="badge">NEW</span>
+        </div>
+        <div class="card__actions">
+          <button class="btn" onclick="addToCart({id: 9, name: 'Ryzen 7 7800X3D', price: 13500, img: 'https://cdn-icons-png.flaticon.com/512/1087/1087814.png'})">Додати</button>
+          <button class="btn secondary" onclick="viewDetails('Ryzen 7 7800X3D')">Деталі</button>
+        </div>
+      </div>
+      
+      </div>
+    <div style="text-align: center; margin-top: 30px; margin-bottom: 50px;">
+      <button class="cta" onclick="alert('У реальному проєкті тут відбулося б динамічне завантаження товарів із бази даних.')">Показати ще товари (1000+)</button>
+    </div>
+  </section>
+
+  <section class="container" id="contact">
+    <h2>Зв’язатися з підтримкою</h2>
+    <form class="form" onsubmit="event.preventDefault(); submitOrder();">
+      <div class="form-row">
+        <input type="text" class="input" placeholder="Ваше ім’я" required />
+        <input type="email" class="input" placeholder="Електронна пошта" required />
+      </div>
+      <textarea rows="4" class="input" placeholder="Питання щодо замовлення або консультація..."></textarea>
+      <button type="submit" class="btn">Надіслати запит</button>
+    </form>
+  </section>
+
+  <footer class="footer container">
+    <small>© 2025 TechPro. Усі права захищено. Політика конфіденційності.</small>
+    <div class="links">
+      <a href="#">Telegram</a>
+      <a href="#">Discord</a>
+      <a href="#">Reddit</a>
+    </div>
+  </footer>
+
+  <div id="cart-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeCartModal()">×</button>
+        <h2>🛒 Ваш Кошик</h2>
+        <div id="cart-items-container">
+            <p id="empty-cart-message">Кошик порожній.</p>
+        </div>
+        <div class="cart-total">
+            Загальна сума: <span id="cart-total-amount">₴0</span>
+        </div>
+        <div style="margin-top: 20px; text-align: right;">
+            <button class="cta" onclick="checkout()">Оформити замовлення</button>
+        </div>
+    </div>
+  </div>
+
+<script>
+// =================================================================
+//                    JAVASCRIPT LOGIC FOR INTERACTIVITY
+// =================================================================
+
+let cart = JSON.parse(localStorage.getItem('techpro_cart')) || [];
+const productList = document.getElementById('product-list');
+const cartCountElement = document.getElementById('cart-count');
+const cartModal = document.getElementById('cart-modal');
+const cartItemsContainer = document.getElementById('cart-items-container');
+const cartTotalAmount = document.getElementById('cart-total-amount');
+const emptyCartMessage = document.getElementById('empty-cart-message');
+
+/**
+ * Оновлює лічильник кошика у навігаційній панелі.
+ */
+function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCountElement.textContent = count;
+    if (count > 0) {
+        cartCountElement.classList.remove('hidden');
+    } else {
+        cartCountElement.classList.add('hidden');
+    }
+    localStorage.setItem('techpro_cart', JSON.stringify(cart));
+}
+
+/**
+ * Додає товар до кошика або збільшує його кількість.
+ * @param {object} product - Об'єкт товару {id, name, price, img}.
+ */
+function addToCart(product) {
+    const existingItem = cart.find(item => item.id === product.id);
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+    updateCartCount();
+    alert(`✅ Товар "${product.name}" додано до кошика.`);
+}
+
+/**
+ * Відкриває модальне вікно кошика та оновлює його вміст.
+ */
+function openCartModal() {
+    renderCart();
+    cartModal.classList.remove('hidden');
+}
+
+/**
+ * Закриває модальне вікно кошика.
+ */
+function closeCartModal() {
+    cartModal.classList.add('hidden');
+}
+
+/**
+ * Рендерить (відображає) товари у модальному вікні кошика.
+ */
+function renderCart() {
+    cartItemsContainer.innerHTML = '';
+    let total = 0;
+
+    if (cart.length === 0) {
+        emptyCartMessage.classList.remove('hidden');
+        cartTotalAmount.textContent = '₴0';
+        return;
+    } else {
+        emptyCartMessage.classList.add('hidden');
+    }
+
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        const cartItem = document.createElement('div');
+        cartItem.classList.add('cart-item');
+        cartItem.innerHTML = `
+            <div class="cart-item-info">
+                <span class="cart-item-name">${item.name}</span>
+                <p style="font-size: 0.9em; color: var(--muted); margin: 0;">₴${item.price.toLocaleString('uk-UA')} x ${item.quantity}</p>
+            </div>
+            <div class="cart-item-actions">
+                <span style="font-weight: 700;">₴${itemTotal.toLocaleString('uk-UA')}</span>
+                <button class="btn remove-item" onclick="removeFromCart(${item.id})">Видалити</button>
+            </div>
+        `;
+        cartItemsContainer.appendChild(cartItem);
+    });
+
+    cartTotalAmount.textContent = `₴${total.toLocaleString('uk-UA')}`;
+}
+
+/**
+ * Видаляє товар з кошика.
+ * @param {number} productId - ID товару для видалення.
+ */
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    updateCartCount();
+    renderCart();
+}
+
+/**
+ * Імітація оформлення замовлення.
+ */
+function checkout() {
+    if (cart.length === 0) {
+        alert("Кошик порожній. Додайте товари для оформлення замовлення.");
+        return;
+    }
+    alert(`🎉 Замовлення на суму ₴${cartTotalAmount.textContent.replace('₴', '').trim()} оформлено! Дякуємо за покупку! (У реальному проєкті тут був би перехід до форми доставки та оплати)`);
+    cart = []; // Очистити кошик
+    updateCartCount();
+    closeCartModal();
+}
+
+/**
+ * Імітація надсилання форми підтримки.
+ */
+function submitOrder() {
+    alert("✅ Запит на підтримку успішно надіслано! Ми зв'яжемося з вами найближчим часом.");
+    // Очищення форми (у реальному проєкті)
+    document.querySelector('.form').reset();
+}
+
+/**
+ * Активація фільтрації товарів (для навігації категорій)
+ * @param {HTMLElement} element - Натиснутий елемент (посилання).
+ * @param {string} filterType - Тип фільтра (category).
+ */
+function filterProducts(element, filterType) {
+    event.preventDefault();
+    // Оновлення активного класу
+    document.querySelectorAll('.catalog-nav a').forEach(a => a.classList.remove('active'));
+    element.classList.add('active');
+    
+    // Встановлення значення фільтра
+    const category = element.getAttribute('data-filter');
+    document.getElementById('current-category-filter').value = category;
+
+    applyFilters();
+}
+
+/**
+ * Застосовує всі активні фільтри (пошук, бренд, ціна, категорія) до списку товарів.
+ */
+function applyFilters() {
+    const category = document.querySelector('.catalog-nav a.active').getAttribute('data-filter');
+    const brand = document.getElementById('filter-brand').value;
+    const minPrice = parseFloat(document.getElementById('price-min').value) || 0;
+    const maxPrice = parseFloat(document.getElementById('price-max').value) || Infinity;
+    const searchText = document.getElementById('search-input').value.toLowerCase();
+    
+    document.querySelectorAll('.product-item').forEach(item => {
+        const itemCategory = item.getAttribute('data-category');
+        const itemBrand = item.getAttribute('data-brand');
+        const itemPrice = parseFloat(item.getAttribute('data-price'));
+        const itemName = item.querySelector('.card__title').textContent.toLowerCase();
+        
+        let isVisible = true;
+
+        // 1. Фільтр за категорією (навігація)
+        if (category !== 'all' && itemCategory !== category) {
+            isVisible = false;
+        }
+        
+        // 2. Фільтр за брендом (select)
+        if (isVisible && brand !== 'all' && itemBrand !== brand) {
+            isVisible = false;
+        }
+
+        // 3. Фільтр за ціною
+        if (isVisible && (itemPrice < minPrice || itemPrice > maxPrice)) {
+            isVisible = false;
+        }
+
+        // 4. Фільтр за пошуком (назва товару)
+        if (isVisible && !itemName.includes(searchText)) {
+             isVisible = false;
+        }
+        
+        // 5. Фільтр за характеристиками (це місце для інтеграції, наразі не використовується повністю)
+        // const itemSpecs = item.getAttribute('data-specs');
+        // if (isVisible && specs !== 'all' && !itemSpecs.includes(specs)) {
+        //     isVisible = false;
+        // }
+
+
+        item.classList.toggle('hidden', !isVisible);
+    });
+    
+    // Сортування після фільтрації
+    sortProducts();
+}
+
+/**
+ * Сортує відображені товари.
+ */
+function sortProducts() {
+    const sortOrder = document.getElementById('sort-order').value;
+    const items = Array.from(document.querySelectorAll('.product-item:not(.hidden)'));
+
+    items.sort((a, b) => {
+        const priceA = parseFloat(a.getAttribute('data-price'));
+        const priceB = parseFloat(b.getAttribute('data-price'));
+        const popularityA = parseInt(a.getAttribute('data-popularity'));
+        const popularityB = parseInt(b.getAttribute('data-popularity'));
+
+        if (sortOrder === 'price-asc') {
+            return priceA - priceB;
+        } else if (sortOrder === 'price-desc') {
+            return priceB - priceA;
+        } else if (sortOrder === 'popularity') {
+             return popularityB - popularityA; // Сортування за популярністю (спадання)
+        }
+        return 0; // default (збереження початкового порядку)
+    });
+
+    items.forEach(item => productList.appendChild(item));
+}
+
+// При ініціалізації сторінки
+document.addEventListener('DOMContentLoaded', () => {
+    updateCartCount();
+    // Додаємо невидимий елемент, щоб JS знав, який категорійний фільтр активний
+    const hiddenCategoryInput = document.createElement('input');
+    hiddenCategoryInput.type = 'hidden';
+    hiddenCategoryInput.id = 'current-category-filter';
+    hiddenCategoryInput.value = 'all';
+    document.body.appendChild(hiddenCategoryInput);
+
+    // Встановлюємо початкові фільтри
+    applyFilters();
+});
+
+</script>
+</body>
+</html>
